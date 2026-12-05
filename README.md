@@ -26,6 +26,11 @@ feedback, and track their results.
 4. Run npm start or npm.cmd start.
 5. Open http://localhost:8000
 
+## Documentation
+- [Project Report](QuizArena-Final/Documentation/Project-Report.pdf)
+- [Testing Report](QuizArena-Final/Documentation/Testing-Report.pdf)
+- [PowerPoint Presentation](QuizArena-Final/QuizArena-Presentation.pptx)
+
 ## Project Files
 The source code, project report, testing
 documentation, and presentation are
