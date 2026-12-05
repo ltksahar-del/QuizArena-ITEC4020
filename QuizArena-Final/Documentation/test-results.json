@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-02T06:35:49.548Z",
+  "node": "v22.16.0",
+  "rows": [
+    {
+      "topic": "HTML & CSS",
+      "mode": "practice",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "HTML & CSS",
+      "mode": "practice",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "HTML & CSS",
+      "mode": "exam",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "HTML & CSS",
+      "mode": "exam",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "JavaScript",
+      "mode": "practice",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "JavaScript",
+      "mode": "practice",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "JavaScript",
+      "mode": "exam",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "JavaScript",
+      "mode": "exam",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "HTTP & APIs",
+      "mode": "practice",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "HTTP & APIs",
+      "mode": "practice",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "HTTP & APIs",
+      "mode": "exam",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "HTTP & APIs",
+      "mode": "exam",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "Node.js",
+      "mode": "practice",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "Node.js",
+      "mode": "practice",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "Node.js",
+      "mode": "exam",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "Node.js",
+      "mode": "exam",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "Databases",
+      "mode": "practice",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "Databases",
+      "mode": "practice",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "topic": "Databases",
+      "mode": "exam",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "topic": "Databases",
+      "mode": "exam",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Register and persistent cookie",
+      "result": "PASS"
+    },
+    {
+      "name": "Duplicate username rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Wrong password rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "History contains all 20 attempts",
+      "result": "PASS"
+    },
+    {
+      "name": "Invalid topic rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Logout revokes session",
+      "result": "PASS"
+    },
+    {
+      "name": "Login restores history",
+      "result": "PASS"
+    },
+    {
+      "name": "Another account cannot access history",
+      "result": "PASS"
+    }
+  ]
+}
