@@ -97,7 +97,21 @@
     div.className = `coach-msg ${role}`;
     const body = document.createElement('div');
     body.className = 'coach-msg-body';
-    body.textContent = text;
+    function renderMarkdown(raw) {
+      const blocks = [];
+      let s = esc(raw);
+      s = s.replace(/```(?:\w+)?\n?([\s\S]*?)```/g, (_, code) => {
+        const idx = blocks.length;
+        blocks.push(`<pre class="coach-code"><code>${code.replace(/\n$/, '')}</code></pre>`);
+        return `@@CODEBLOCK_${idx}@@`;
+      });
+      s = s.replace(/^#{1,3}\s+(.+)$/gm, '<strong class="coach-h">$1</strong>');
+      s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/`([^`\n]+)`/g, '<code class="coach-inline-code">$1</code>');
+      return s.replace(/@@CODEBLOCK_(\d+)@@/g, (_, i) => blocks[Number(i)]);
+    }
+    if (role === 'assistant') body.innerHTML = renderMarkdown(text);
+    else body.textContent = text;
     div.append(body);
 
     if (meta) {
