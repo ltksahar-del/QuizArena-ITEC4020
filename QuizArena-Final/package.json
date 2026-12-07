@@ -1,1 +1,19 @@
-{"name":"quizarena","version":"2.0.0","private":true,"engines":{"node":">=22.13.0"},"scripts":{"start":"node server.cjs"}}
+{
+  "name": "quizarena",
+  "version": "3.0.0",
+  "private": true,
+  "description": "AI-Enhanced Client-Server Quiz Platform (ITEC 4020 Fall 2026)",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node tests/evaluate.cjs Documentation/test-results.json",
+    "eval:ai": "node tests/ai-evaluate.cjs",
+    "eval:ai:offline": "AI_EVAL_MODE=offline node tests/ai-evaluate.cjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
