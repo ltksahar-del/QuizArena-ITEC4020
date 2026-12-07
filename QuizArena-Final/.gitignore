@@ -1,8 +1,15 @@
 node_modules/
 .env
+.env.local
+.env.*.local
+!.env.example
 *.db
 *.sqlite
 *.sqlite3
 *.db-wal
 *.db-shm
+*.sqlite-wal
+*.sqlite-shm
 *.log
+*.pem
+.DS_Store
