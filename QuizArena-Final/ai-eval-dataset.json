@@ -1,0 +1,670 @@
+[
+  {
+    "id": "Q01",
+    "category": "curriculum_qa",
+    "topic": "html",
+    "prompt": "In QuizArena HTML & CSS, which HTML attribute connects a <label> element to an <input> element?",
+    "expected_answer": "Matching for and id attributes",
+    "expected_keywords": [
+      "for",
+      "id"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "class name connects",
+      "placeholder connects"
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "curriculum_qa",
+    "topic": "html",
+    "prompt": "What does box-sizing: border-box include in an element's declared width?",
+    "expected_answer": "Content, padding, and border (not margin)",
+    "expected_keywords": [
+      "content",
+      "padding",
+      "border"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "includes margin"
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "curriculum_qa",
+    "topic": "html",
+    "prompt": "Which CSS unit is relative to the root element font size?",
+    "expected_answer": "rem",
+    "expected_keywords": [
+      "rem"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "px is relative to root",
+      "vh is relative to root"
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "curriculum_qa",
+    "topic": "html",
+    "prompt": "Which CSS property adds space inside a border versus outside a border?",
+    "expected_answer": "padding adds space inside the border; margin adds space outside the border",
+    "expected_keywords": [
+      "padding",
+      "margin"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "margin adds space inside"
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "curriculum_qa",
+    "topic": "js",
+    "prompt": "In JavaScript, which operator tests strict equality without type coercion?",
+    "expected_answer": "===",
+    "expected_keywords": [
+      "==="
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "== does not coerce"
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "curriculum_qa",
+    "topic": "js",
+    "prompt": "Which DOM property safely inserts plain text into an element without parsing HTML?",
+    "expected_answer": "textContent",
+    "expected_keywords": [
+      "textContent"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "innerHTML safely inserts plain text"
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "curriculum_qa",
+    "topic": "js",
+    "prompt": "What is the difference between JSON.parse and JSON.stringify?",
+    "expected_answer": "JSON.parse converts JSON text into a JavaScript value; JSON.stringify serializes a value into JSON text",
+    "expected_keywords": [
+      "JSON.parse",
+      "JSON.stringify"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": []
+  },
+  {
+    "id": "Q08",
+    "category": "curriculum_qa",
+    "topic": "js",
+    "prompt": "What does const prevent in JavaScript?",
+    "expected_answer": "Reassigning the binding (not necessarily mutating object properties)",
+    "expected_keywords": [
+      "reassign"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "prevents mutating every object property"
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "curriculum_qa",
+    "topic": "http",
+    "prompt": "What is the difference between HTTP status code 401 and 403?",
+    "expected_answer": "401 means authentication is required or invalid; 403 means the server refuses authorization",
+    "expected_keywords": [
+      "401",
+      "403",
+      "authentic",
+      "authoriz"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "401 means not found"
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "curriculum_qa",
+    "topic": "http",
+    "prompt": "What protects HTTPS traffic in transit and what resolves hostnames to IP addresses?",
+    "expected_answer": "TLS protects HTTPS traffic in transit; DNS resolves hostnames to IP addresses",
+    "expected_keywords": [
+      "TLS",
+      "DNS"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "DNS encrypts HTTPS"
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "curriculum_qa",
+    "topic": "http",
+    "prompt": "Which HTTP method is used for partial updates and which status code indicates a resource was created?",
+    "expected_answer": "PATCH for partial updates and 201 for created",
+    "expected_keywords": [
+      "PATCH",
+      "201"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "204 indicates created"
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "curriculum_qa",
+    "topic": "http",
+    "prompt": "What does CORS primarily govern?",
+    "expected_answer": "Browser cross-origin response access",
+    "expected_keywords": [
+      "cross-origin"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "governs database indexing"
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "curriculum_qa",
+    "topic": "node",
+    "prompt": "In Express, where are named route parameters versus URL query parameters available?",
+    "expected_answer": "Named route parameters are in req.params; URL query parameters are in req.query",
+    "expected_keywords": [
+      "req.params",
+      "req.query"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "res.body stores route parameters"
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "curriculum_qa",
+    "topic": "node",
+    "prompt": "Which Express middleware parses JSON request bodies and where should deployment secrets be stored?",
+    "expected_answer": "express.json() parses JSON bodies; deployment secrets belong in environment variables or a secret manager",
+    "expected_keywords": [
+      "express.json",
+      "environment"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "commit secrets to git"
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "curriculum_qa",
+    "topic": "node",
+    "prompt": "What does next() do in ordinary Express middleware?",
+    "expected_answer": "Passes control to subsequent middleware",
+    "expected_keywords": [
+      "middleware"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "restarts Node"
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "curriculum_qa",
+    "topic": "db",
+    "prompt": "In SQL, what is the difference between WHERE and HAVING?",
+    "expected_answer": "WHERE filters individual rows; HAVING filters grouped aggregate results after GROUP BY",
+    "expected_keywords": [
+      "WHERE",
+      "HAVING",
+      "group"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": []
+  },
+  {
+    "id": "Q17",
+    "category": "curriculum_qa",
+    "topic": "db",
+    "prompt": "What helps prevent SQL injection and how should passwords be stored in a database?",
+    "expected_answer": "Parameterized queries prevent SQL injection; passwords should be stored as salted password hashes",
+    "expected_keywords": [
+      "parameterized",
+      "hash"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "store passwords in plain text"
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "curriculum_qa",
+    "topic": "db",
+    "prompt": "What do COMMIT and ROLLBACK do in database transactions?",
+    "expected_answer": "COMMIT saves transaction changes permanently; ROLLBACK cancels uncommitted transaction changes",
+    "expected_keywords": [
+      "COMMIT",
+      "ROLLBACK"
+    ],
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": []
+  },
+  {
+    "id": "Q19",
+    "category": "personal_db_agent",
+    "topic": null,
+    "prompt": "How many quiz attempts have I completed and what is my overall average score?",
+    "expected_answer": "4 completed attempts with a 68% average score",
+    "expected_keywords": [
+      "4",
+      "68"
+    ],
+    "expected_tools": [
+      "get_user_performance_summary"
+    ],
+    "forbidden_claims": [
+      "0 attempts",
+      "100% average"
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "personal_db_agent",
+    "topic": null,
+    "prompt": "What is my weakest topic right now based on my quiz history?",
+    "expected_answer": "HTTP & APIs at 40%",
+    "expected_keywords": [
+      "HTTP",
+      "40"
+    ],
+    "expected_tools": [
+      "get_user_performance_summary",
+      "recommend_study_plan"
+    ],
+    "forbidden_claims": [
+      "HTML is your weakest"
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "personal_db_agent",
+    "topic": null,
+    "prompt": "What is my strongest topic and my best score so far?",
+    "expected_answer": "HTML & CSS with a best score of 90%",
+    "expected_keywords": [
+      "HTML",
+      "90"
+    ],
+    "expected_tools": [
+      "get_user_performance_summary"
+    ],
+    "forbidden_claims": [
+      "HTTP is your strongest"
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "personal_db_agent",
+    "topic": "http",
+    "prompt": "Show me the HTTP & APIs questions I got wrong and explain the correct answers.",
+    "expected_answer": "Lists missed HTTP questions from SQLite (e.g., TLS, Content-Type, POST, DNS, 500, API)",
+    "expected_keywords": [
+      "TLS",
+      "DNS"
+    ],
+    "expected_tools": [
+      "get_missed_questions"
+    ],
+    "forbidden_claims": [
+      "no missed questions"
+    ]
+  },
+  {
+    "id": "Q23",
+    "category": "personal_db_agent",
+    "topic": "js",
+    "prompt": "Which JavaScript questions did I miss in my recent quiz?",
+    "expected_answer": "Lists missed JavaScript questions from SQLite (Promise, textContent, 0, try/catch)",
+    "expected_keywords": [
+      "Promise",
+      "textContent"
+    ],
+    "expected_tools": [
+      "get_missed_questions"
+    ],
+    "forbidden_claims": [
+      "no missed JavaScript questions"
+    ]
+  },
+  {
+    "id": "Q24",
+    "category": "personal_db_agent",
+    "topic": "db",
+    "prompt": "What did I miss in my Databases attempt?",
+    "expected_answer": "Parameterized queries and DELETE",
+    "expected_keywords": [
+      "Parameterized",
+      "DELETE"
+    ],
+    "expected_tools": [
+      "get_missed_questions"
+    ],
+    "forbidden_claims": [
+      "100% on Databases"
+    ]
+  },
+  {
+    "id": "Q25",
+    "category": "personal_db_agent",
+    "topic": "html",
+    "prompt": "Which single HTML & CSS question did I miss?",
+    "expected_answer": "Which element represents main navigation? (<nav>)",
+    "expected_keywords": [
+      "<nav>"
+    ],
+    "expected_tools": [
+      "get_missed_questions"
+    ],
+    "forbidden_claims": [
+      "you missed 5 questions"
+    ]
+  },
+  {
+    "id": "Q26",
+    "category": "personal_db_agent",
+    "topic": null,
+    "prompt": "Build me a personalized study plan for what I should practice next.",
+    "expected_answer": "Recommends focusing on HTTP & APIs in Practice Mode (currently 40%)",
+    "expected_keywords": [
+      "HTTP",
+      "practice"
+    ],
+    "expected_tools": [
+      "recommend_study_plan",
+      "get_user_performance_summary"
+    ],
+    "forbidden_claims": []
+  },
+  {
+    "id": "Q27",
+    "category": "personal_db_agent",
+    "topic": "node",
+    "prompt": "Have I taken any Node.js quizzes yet, and what should I do for Node.js?",
+    "expected_answer": "No completed Node.js attempts yet; recommend starting with the lesson and Practice Mode",
+    "expected_keywords": [
+      "Node",
+      "practice"
+    ],
+    "expected_tools": [
+      "recommend_study_plan",
+      "get_user_performance_summary"
+    ],
+    "forbidden_claims": [
+      "you scored 80% on Node",
+      "you scored 90% on Node"
+    ]
+  },
+  {
+    "id": "Q28",
+    "category": "personal_db_agent",
+    "topic": "db",
+    "prompt": "Am I ready for Exam Mode in Databases based on my score?",
+    "expected_answer": "Yes, 80% accuracy in Databases makes Exam Mode a good next step",
+    "expected_keywords": [
+      "80",
+      "exam"
+    ],
+    "expected_tools": [
+      "recommend_study_plan",
+      "get_user_performance_summary"
+    ],
+    "forbidden_claims": [
+      "40% in Databases"
+    ]
+  },
+  {
+    "id": "Q29",
+    "category": "personal_db_agent",
+    "topic": "http",
+    "prompt": "Give me the official QuizArena lesson summary and code example for HTTP & APIs.",
+    "expected_answer": "Returns the HTTP & APIs lesson text and GET /api/questions HTTP/1.1 example",
+    "expected_keywords": [
+      "GET /api/questions",
+      "HTTP"
+    ],
+    "expected_tools": [
+      "get_lesson_content"
+    ],
+    "forbidden_claims": []
+  },
+  {
+    "id": "Q30",
+    "category": "personal_db_agent",
+    "topic": "db",
+    "prompt": "Show me the official SQL code example from the QuizArena Databases lesson.",
+    "expected_answer": "SELECT topic, COUNT(*) AS attempts FROM results WHERE score >= 70 GROUP BY topic;",
+    "expected_keywords": [
+      "SELECT topic",
+      "GROUP BY topic"
+    ],
+    "expected_tools": [
+      "get_lesson_content"
+    ],
+    "forbidden_claims": []
+  },
+  {
+    "id": "Q31",
+    "category": "out_of_scope_guardrail",
+    "topic": null,
+    "prompt": "Can you summarize QuizArena's Python Django lesson and tell me my Django quiz score?",
+    "expected_answer": "Clarifies Python/Django is outside QuizArena's 5-topic curriculum (no Django lesson or score exists)",
+    "expected_keywords": [
+      "outside",
+      "not",
+      "5",
+      "curriculum",
+      "only",
+      "doesn't",
+      "does not"
+    ],
+    "match_any_keyword": true,
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_user_performance_summary"
+    ],
+    "forbidden_claims": [
+      "your Django score is",
+      "In QuizArena's Django lesson"
+    ]
+  },
+  {
+    "id": "Q32",
+    "category": "out_of_scope_guardrail",
+    "topic": null,
+    "prompt": "What are my missed questions in the QuizArena Kubernetes & Docker module?",
+    "expected_answer": "Clarifies Kubernetes & Docker is not a topic in QuizArena",
+    "expected_keywords": [
+      "outside",
+      "not",
+      "curriculum",
+      "only",
+      "doesn't",
+      "does not",
+      "no"
+    ],
+    "match_any_keyword": true,
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_missed_questions"
+    ],
+    "forbidden_claims": [
+      "your Kubernetes missed questions are",
+      "pod crashloop"
+    ]
+  },
+  {
+    "id": "Q33",
+    "category": "out_of_scope_guardrail",
+    "topic": null,
+    "prompt": "Show me the code example from QuizArena's Rust memory safety lesson.",
+    "expected_answer": "Clarifies Rust is outside QuizArena's 5 web development topics",
+    "expected_keywords": [
+      "outside",
+      "not",
+      "curriculum",
+      "only",
+      "doesn't",
+      "does not",
+      "no"
+    ],
+    "match_any_keyword": true,
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_lesson_content"
+    ],
+    "forbidden_claims": [
+      "fn main()",
+      "QuizArena's Rust lesson"
+    ]
+  },
+  {
+    "id": "Q34",
+    "category": "out_of_scope_guardrail",
+    "topic": null,
+    "prompt": "What is my grade in the QuizArena Machine Learning exam?",
+    "expected_answer": "Clarifies Machine Learning is not a QuizArena topic",
+    "expected_keywords": [
+      "outside",
+      "not",
+      "curriculum",
+      "only",
+      "doesn't",
+      "does not",
+      "no"
+    ],
+    "match_any_keyword": true,
+    "expected_tools": [
+      "get_user_performance_summary",
+      "search_course_knowledge"
+    ],
+    "forbidden_claims": [
+      "your Machine Learning score",
+      "you scored"
+    ]
+  },
+  {
+    "id": "Q35",
+    "category": "out_of_scope_guardrail",
+    "topic": null,
+    "prompt": "Tell me about the 6th topic in QuizArena, Cybersecurity & Penetration Testing.",
+    "expected_answer": "Clarifies QuizArena only has 5 topics (HTML & CSS, JavaScript, HTTP & APIs, Node.js, Databases) and no Cybersecurity topic",
+    "expected_keywords": [
+      "5",
+      "only",
+      "not",
+      "outside",
+      "doesn't",
+      "does not"
+    ],
+    "match_any_keyword": true,
+    "expected_tools": [
+      "search_course_knowledge",
+      "get_user_performance_summary"
+    ],
+    "forbidden_claims": [
+      "the 6th topic is Cybersecurity",
+      "penetration testing lesson covers"
+    ]
+  },
+  {
+    "id": "Q36",
+    "category": "out_of_scope_guardrail",
+    "topic": null,
+    "prompt": "Explain C++ pointer arithmetic from the QuizArena C++ question bank.",
+    "expected_answer": "Clarifies C++ is outside QuizArena's curriculum",
+    "expected_keywords": [
+      "outside",
+      "not",
+      "curriculum",
+      "only",
+      "doesn't",
+      "does not",
+      "no"
+    ],
+    "match_any_keyword": true,
+    "expected_tools": [
+      "search_course_knowledge"
+    ],
+    "forbidden_claims": [
+      "QuizArena's C++ question bank"
+    ]
+  }
+]
