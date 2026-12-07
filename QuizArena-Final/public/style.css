@@ -777,3 +777,29 @@ button:disabled {
   font: inherit;
   font-size: 14px;
 }
+
+.coach-h {
+  display: inline-block;
+  color: var(--cyan);
+  font-size: 15px;
+}
+.coach-inline-code {
+  background: #021a2b;
+  border: 1px solid #14759a;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: monospace;
+  font-size: 13px;
+  color: #ffd500;
+}
+.coach-code {
+  margin: 6px 0;
+  padding: 8px 10px;
+  background: #021a2b;
+  border: 1px solid #14759a;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
