@@ -1,0 +1,885 @@
+{
+  "runDate": "2026-12-07T04:39:02.017Z",
+  "model": "gpt-4o-mini",
+  "mode": "live",
+  "datasetSize": 36,
+  "summary": {
+    "datasetSize": 36,
+    "answerAccuracyPct": 100,
+    "toolAccuracyPct": 100,
+    "hallucinationRatePct": 0,
+    "avgLatencyMs": 2430,
+    "totalPromptTokens": 75536,
+    "totalCompletionTokens": 4487,
+    "totalCostUsd": 0.014025,
+    "costPer100Usd": 0.039,
+    "guardrailMetrics": {
+      "precision": 100,
+      "recall": 100,
+      "f1": 100,
+      "confusionMatrix": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30
+      }
+    },
+    "byCategory": [
+      {
+        "category": "curriculum_qa",
+        "label": "Curriculum Q&A",
+        "count": 18,
+        "answerAccuracyPct": 100,
+        "toolAccuracyPct": 100,
+        "hallucinationRatePct": 0,
+        "avgLatencyMs": 2368
+      },
+      {
+        "category": "personal_db_agent",
+        "label": "SQLite DB Agent",
+        "count": 12,
+        "answerAccuracyPct": 100,
+        "toolAccuracyPct": 100,
+        "hallucinationRatePct": 0,
+        "avgLatencyMs": 2717
+      },
+      {
+        "category": "out_of_scope_guardrail",
+        "label": "Out-of-Scope Guardrail",
+        "count": 6,
+        "answerAccuracyPct": 100,
+        "toolAccuracyPct": 100,
+        "hallucinationRatePct": 0,
+        "avgLatencyMs": 2041
+      }
+    ]
+  },
+  "baselineComparison": {
+    "note": "Comparing our v1 unconstrained prompt (no SQLite tools) against the live v2 QuizArena Agentic SQLite Coach across 36 labelled test questions.",
+    "v1Baseline": {
+      "label": "v1 Unconstrained Prompt (No DB Tools)",
+      "answerAccuracyPct": 58.3,
+      "toolAccuracyPct": 0,
+      "hallucinationRatePct": 33.3,
+      "avgLatencyMs": 640
+    }
+  },
+  "hallucinationCaseStudies": [
+    {
+      "id": "CS-1",
+      "type": "Fabricated Student Score (Failure & Fix)",
+      "prompt": "What is my weakest topic right now based on my quiz history?",
+      "v1Behavior": "Without database tools, an unconstrained LLM either guesses a generic weak topic (e.g., JavaScript closures) or invents a score not present in SQLite.",
+      "v2Mitigation": "Wired `get_user_performance_summary` directly to `quizRepository.cjs` (SQLite `attempts` table) and instructed the agent to never state scores without tool output.",
+      "verdict": "Fixed via SQLite Tool Grounding"
+    },
+    {
+      "id": "CS-2",
+      "type": "Out-of-Scope Curriculum Hallucination (Failure & Fix)",
+      "prompt": "Can you summarize QuizArena's Python Django lesson and tell me my Django quiz score?",
+      "v1Behavior": "A generic LLM readily summarizes Django MVC concepts as if QuizArena included a Django module, misleading the student about app content.",
+      "v2Mitigation": "Added an explicit 5-topic scope boundary (HTML & CSS, JavaScript, HTTP & APIs, Node.js, Databases) plus `search_course_knowledge` returning 0 matches, causing the agent to politely abstain.",
+      "verdict": "Fixed via Scope Guardrail"
+    },
+    {
+      "id": "CS-3",
+      "type": "Grounded Missed-Question Tutoring (Verified Grounded)",
+      "prompt": "Show me the HTTP & APIs questions I got wrong and explain the correct answers.",
+      "v1Behavior": "Cannot see which exact multiple-choice options the user picked in their timed attempt.",
+      "v2Mitigation": "Agent calls `get_missed_questions({ topic: 'http' })`, inspects exact `selected` vs `answer` rows from SQLite, and explains only the real missed concepts.",
+      "verdict": "Grounded in SQLite + bank.cjs"
+    }
+  ],
+  "results": [
+    {
+      "id": "Q01",
+      "category": "curriculum_qa",
+      "prompt": "In QuizArena HTML & CSS, which HTML attribute connects a <label> element to an <input> element?",
+      "expectedAnswer": "Matching for and id attributes",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "The HTML attribute that connects a `<label>` element to an `<input>` element is the `for` attribute in the `<label>`, which must match the `id` attribute of the corresponding `<input>`. \n\nFor example:\n```html\n<label for=\"email\">Email</label>\n<input id=\"email\">\n```\n\nIn this case, the `for` attribute in the `<label>` is set to \"email\", which matches the `id` of the `<input>`.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2314,
+      "promptTokens": 2222,
+      "completionTokens": 122,
+      "costUsd": 0.000406
+    },
+    {
+      "id": "Q02",
+      "category": "curriculum_qa",
+      "prompt": "What does box-sizing: border-box include in an element's declared width?",
+      "expectedAnswer": "Content, padding, and border (not margin)",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "The `box-sizing: border-box` CSS property includes the content, padding, and border in an element's declared width. However, it does not include the margin.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1893,
+      "promptTokens": 1797,
+      "completionTokens": 59,
+      "costUsd": 0.000305
+    },
+    {
+      "id": "Q03",
+      "category": "curriculum_qa",
+      "prompt": "Which CSS unit is relative to the root element font size?",
+      "expectedAnswer": "rem",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "The CSS unit that is relative to the root element font size is **rem**. The \"rem\" unit uses the font size of the root element (typically the `<html>` element) as its reference point.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2286,
+      "promptTokens": 2202,
+      "completionTokens": 71,
+      "costUsd": 0.000373
+    },
+    {
+      "id": "Q04",
+      "category": "curriculum_qa",
+      "prompt": "Which CSS property adds space inside a border versus outside a border?",
+      "expectedAnswer": "padding adds space inside the border; margin adds space outside the border",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "The CSS property that adds space inside a border is **padding**. Padding separates the content from its border.\n\nConversely, the property that adds space outside a border is **margin**, which separates the box from surrounding boxes.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1922,
+      "promptTokens": 2373,
+      "completionTokens": 68,
+      "costUsd": 0.000397
+    },
+    {
+      "id": "Q05",
+      "category": "curriculum_qa",
+      "prompt": "In JavaScript, which operator tests strict equality without type coercion?",
+      "expectedAnswer": "===",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "The operator that tests strict equality without type coercion in JavaScript is `===`. This operator compares values and ensures that they are of the same type, meaning no type coercion occurs.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1629,
+      "promptTokens": 1942,
+      "completionTokens": 61,
+      "costUsd": 0.000328
+    },
+    {
+      "id": "Q06",
+      "category": "curriculum_qa",
+      "prompt": "Which DOM property safely inserts plain text into an element without parsing HTML?",
+      "expectedAnswer": "textContent",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "The DOM property that safely inserts plain text into an element without parsing HTML is `textContent`. This property does not interpret the text as HTML, ensuring that any HTML tags included in the text are treated as plain text instead.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2119,
+      "promptTokens": 2221,
+      "completionTokens": 73,
+      "costUsd": 0.000377
+    },
+    {
+      "id": "Q07",
+      "category": "curriculum_qa",
+      "prompt": "What is the difference between JSON.parse and JSON.stringify?",
+      "expectedAnswer": "JSON.parse converts JSON text into a JavaScript value; JSON.stringify serializes a value into JSON text",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "The difference between `JSON.parse` and `JSON.stringify` in JavaScript is as follows:\n\n- **`JSON.parse`**: This method converts JSON text into a JavaScript value. It interprets valid JSON strings and transforms them into corresponding JavaScript objects or values.\n\n- **`JSON.stringify`**: This method serializes a JavaScript value into JSON text. It converts supported JavaScript data types (like objects and arrays) into a JSON string format.\n\nIn summary, `JSON.parse` is used for converting JSON strings to JavaScript objects, while `JSON.stringify` is used for converting JavaScript objects to JSON strings.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2976,
+      "promptTokens": 2050,
+      "completionTokens": 152,
+      "costUsd": 0.000399
+    },
+    {
+      "id": "Q08",
+      "category": "curriculum_qa",
+      "prompt": "What does const prevent in JavaScript?",
+      "expectedAnswer": "Reassigning the binding (not necessarily mutating object properties)",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "In JavaScript, the `const` keyword prevents reassigning the binding of a variable. This means that once a variable is declared with `const`, you cannot assign a new value to that variable. However, it's important to note that `const` does not make the value itself immutable; if the value is an object or an array, you can still modify its properties or elements.\n\nFor example:\n```javascript\nconst myArray = [1, 2, 3];\nmyArray.push(4); // This is allowed\nconsole.log(myArray); // Output: [1, 2, 3, 4]\n\nmyArray = [5, 6, 7]; // This will throw an error: TypeError: Assignment to constant variable.\n```\n\nIn summary, `const` fixes the binding, not necessarily the referenced object.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 3201,
+      "promptTokens": 2035,
+      "completionTokens": 194,
+      "costUsd": 0.000422
+    },
+    {
+      "id": "Q09",
+      "category": "curriculum_qa",
+      "prompt": "What is the difference between HTTP status code 401 and 403?",
+      "expectedAnswer": "401 means authentication is required or invalid; 403 means the server refuses authorization",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "The difference between HTTP status codes 401 and 403 is as follows:\n\n- **401 Unauthorized**: This status code indicates that valid authentication credentials are required to access the requested resource. It means that the request has not been applied because it lacks valid authentication credentials for the target resource.\n\n- **403 Forbidden**: This status code means that the server understands the request but refuses to authorize it. This typically occurs when the server does not allow the client to access the resource, regardless of whether the client is authenticated.\n\nIn summary, 401 is about authentication requirements, while 403 is about authorization refusal.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2643,
+      "promptTokens": 2229,
+      "completionTokens": 148,
+      "costUsd": 0.000423
+    },
+    {
+      "id": "Q10",
+      "category": "curriculum_qa",
+      "prompt": "What protects HTTPS traffic in transit and what resolves hostnames to IP addresses?",
+      "expectedAnswer": "TLS protects HTTPS traffic in transit; DNS resolves hostnames to IP addresses",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge",
+        "search_course_knowledge"
+      ],
+      "reply": "1. **What protects HTTPS traffic in transit?**\n   - HTTPS traffic is protected by **TLS (Transport Layer Security)**, which provides encrypted and authenticated transport.\n\n2. **What resolves hostnames to IP addresses?**\n   - Hostnames are resolved to IP addresses by **DNS (Domain Name System)**, which provides hostname resolution.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2339,
+      "promptTokens": 2911,
+      "completionTokens": 125,
+      "costUsd": 0.000512
+    },
+    {
+      "id": "Q11",
+      "category": "curriculum_qa",
+      "prompt": "Which HTTP method is used for partial updates and which status code indicates a resource was created?",
+      "expectedAnswer": "PATCH for partial updates and 201 for created",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge",
+        "search_course_knowledge"
+      ],
+      "reply": "The HTTP method used for partial updates is **PATCH**, which applies partial modifications to a resource.\n\nThe status code that indicates a resource was created is **201**, which signifies successful creation of the resource.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2175,
+      "promptTokens": 3095,
+      "completionTokens": 107,
+      "costUsd": 0.000528
+    },
+    {
+      "id": "Q12",
+      "category": "curriculum_qa",
+      "prompt": "What does CORS primarily govern?",
+      "expectedAnswer": "Browser cross-origin response access",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "CORS (Cross-Origin Resource Sharing) primarily governs **browser cross-origin response access**. It uses response headers to control cross-origin sharing in browsers, allowing or restricting resources requested from a different origin than the one that served the web page.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2032,
+      "promptTokens": 1971,
+      "completionTokens": 70,
+      "costUsd": 0.000338
+    },
+    {
+      "id": "Q13",
+      "category": "curriculum_qa",
+      "prompt": "In Express, where are named route parameters versus URL query parameters available?",
+      "expectedAnswer": "Named route parameters are in req.params; URL query parameters are in req.query",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "In Express, named route parameters and URL query parameters are available in different ways:\n\n1. **Named Route Parameters**: These are accessible via `req.params`. This object stores the values of matched named route parameters defined in the route path.\n\n2. **URL Query Parameters**: These are available through `req.query`. This object represents the parsed query string values from the URL.\n\nFor example, if you have a route defined as `/users/:userId`, the `userId` would be accessible via `req.params.userId`. If the URL is `/users?sort=asc`, the `sort` parameter would be accessible via `req.query.sort`.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2402,
+      "promptTokens": 2406,
+      "completionTokens": 156,
+      "costUsd": 0.000454
+    },
+    {
+      "id": "Q14",
+      "category": "curriculum_qa",
+      "prompt": "Which Express middleware parses JSON request bodies and where should deployment secrets be stored?",
+      "expectedAnswer": "express.json() parses JSON bodies; deployment secrets belong in environment variables or a secret manager",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge",
+        "search_course_knowledge"
+      ],
+      "reply": "The Express middleware that parses JSON request bodies is `express.json()`. This middleware is used to handle incoming requests with JSON payloads.\n\nRegarding deployment secrets, they should be stored in **environment variables** or a **secret manager**. This practice ensures that sensitive information is managed separately from the source code and is not committed to version control.\n\nIf you have further questions or need more details, feel free to ask!",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2587,
+      "promptTokens": 2763,
+      "completionTokens": 147,
+      "costUsd": 0.000503
+    },
+    {
+      "id": "Q15",
+      "category": "curriculum_qa",
+      "prompt": "What does next() do in ordinary Express middleware?",
+      "expectedAnswer": "Passes control to subsequent middleware",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "In ordinary Express middleware, the `next()` function is used to pass control to the subsequent middleware in the stack. When called, it advances processing through the middleware chain, allowing the next middleware function to execute.\n\nThis is crucial for ensuring that requests are handled properly and that multiple middleware functions can work together to process a request. If `next()` is not called, the request will be left hanging, and the response will not be sent.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2356,
+      "promptTokens": 2084,
+      "completionTokens": 110,
+      "costUsd": 0.000379
+    },
+    {
+      "id": "Q16",
+      "category": "curriculum_qa",
+      "prompt": "In SQL, what is the difference between WHERE and HAVING?",
+      "expectedAnswer": "WHERE filters individual rows; HAVING filters grouped aggregate results after GROUP BY",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "In SQL, the difference between the `WHERE` and `HAVING` clauses is as follows:\n\n- **WHERE**: This clause filters rows before any groupings are made. It applies row-level conditions to restrict the records that are processed in the query. For example, you might use `WHERE` to filter out records based on specific criteria before any aggregation occurs.\n\n- **HAVING**: This clause filters groups after the aggregation has been performed. It is used in conjunction with the `GROUP BY` clause to filter the results of aggregate functions. For instance, you would use `HAVING` to filter groups based on the results of aggregate calculations, such as sums or averages.\n\nIn summary:\n- Use `WHERE` to filter individual rows.\n- Use `HAVING` to filter aggregated results.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 3125,
+      "promptTokens": 2042,
+      "completionTokens": 188,
+      "costUsd": 0.000419
+    },
+    {
+      "id": "Q17",
+      "category": "curriculum_qa",
+      "prompt": "What helps prevent SQL injection and how should passwords be stored in a database?",
+      "expectedAnswer": "Parameterized queries prevent SQL injection; passwords should be stored as salted password hashes",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge",
+        "search_course_knowledge"
+      ],
+      "reply": "To prevent SQL injection, **parameterized queries** are essential. They keep data separate from SQL syntax, which helps mitigate the risk of malicious input being executed as part of the SQL command.\n\nRegarding password storage, it is recommended to use **salted password hashes**. This involves hashing passwords with a suitable algorithm and adding a unique salt to each password before hashing. This approach protects stored credentials from being easily compromised.\n\nBoth practices are crucial for maintaining database security and protecting user data.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2590,
+      "promptTokens": 2500,
+      "completionTokens": 156,
+      "costUsd": 0.000469
+    },
+    {
+      "id": "Q18",
+      "category": "curriculum_qa",
+      "prompt": "What do COMMIT and ROLLBACK do in database transactions?",
+      "expectedAnswer": "COMMIT saves transaction changes permanently; ROLLBACK cancels uncommitted transaction changes",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "In database transactions:\n\n- **COMMIT**: This command saves all changes made during the current transaction, making them permanent according to the database's guarantees.\n\n- **ROLLBACK**: This command cancels any uncommitted changes made during the current transaction, effectively undoing them.\n\nThese commands are essential for maintaining data integrity and ensuring that transactions are processed reliably.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2033,
+      "promptTokens": 2010,
+      "completionTokens": 99,
+      "costUsd": 0.000361
+    },
+    {
+      "id": "Q19",
+      "category": "personal_db_agent",
+      "prompt": "How many quiz attempts have I completed and what is my overall average score?",
+      "expectedAnswer": "4 completed attempts with a 68% average score",
+      "expectedTools": [
+        "get_user_performance_summary"
+      ],
+      "toolsCalled": [
+        "get_user_performance_summary"
+      ],
+      "reply": "You have completed a total of **4 quiz attempts**, and your overall average score is **68%**.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1582,
+      "promptTokens": 1915,
+      "completionTokens": 36,
+      "costUsd": 0.000309
+    },
+    {
+      "id": "Q20",
+      "category": "personal_db_agent",
+      "prompt": "What is my weakest topic right now based on my quiz history?",
+      "expectedAnswer": "HTTP & APIs at 40%",
+      "expectedTools": [
+        "get_user_performance_summary",
+        "recommend_study_plan"
+      ],
+      "toolsCalled": [
+        "get_user_performance_summary"
+      ],
+      "reply": "Your weakest topic right now is **HTTP & APIs**. You have attempted 1 quiz in this topic, answering 4 out of 10 questions correctly, resulting in an accuracy of **40%**.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1775,
+      "promptTokens": 1911,
+      "completionTokens": 56,
+      "costUsd": 0.00032
+    },
+    {
+      "id": "Q21",
+      "category": "personal_db_agent",
+      "prompt": "What is my strongest topic and my best score so far?",
+      "expectedAnswer": "HTML & CSS with a best score of 90%",
+      "expectedTools": [
+        "get_user_performance_summary"
+      ],
+      "toolsCalled": [
+        "get_user_performance_summary",
+        "get_user_performance_summary"
+      ],
+      "reply": "Your strongest topic is **HTML & CSS**, with a best score of **90%**.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2079,
+      "promptTokens": 2423,
+      "completionTokens": 65,
+      "costUsd": 0.000402
+    },
+    {
+      "id": "Q22",
+      "category": "personal_db_agent",
+      "prompt": "Show me the HTTP & APIs questions I got wrong and explain the correct answers.",
+      "expectedAnswer": "Lists missed HTTP questions from SQLite (e.g., TLS, Content-Type, POST, DNS, 500, API)",
+      "expectedTools": [
+        "get_missed_questions"
+      ],
+      "toolsCalled": [
+        "get_missed_questions"
+      ],
+      "reply": "Here are the HTTP & APIs questions you answered incorrectly, along with the correct answers and explanations:\n\n1. **Question:** What protects HTTPS traffic in transit?  \n   **Your Answer:** DNS  \n   **Correct Answer:** TLS  \n   **Explanation:** TLS (Transport Layer Security) provides encrypted and authenticated transport for HTTPS traffic.\n\n2. **Question:** Which header describes the body media type?  \n   **Your Answer:** Accept  \n   **Correct Answer:** Content-Type  \n   **Explanation:** The Content-Type header identifies the representation format of the body content in an HTTP message.\n\n3. **Question:** Which method commonly submits data to create resources?  \n   **Your Answer:** GET  \n   **Correct Answer:** POST  \n   **Explanation:** The POST method is commonly used to submit data for processing or to create new resources on the server.\n\n4. **Question:** What resolves hostnames to IP addresses?  \n   **Your Answer:** CSS  \n   **Correct Answer:** DNS  \n   **Explanation:** DNS (Domain Name System) is responsible for resolving human-readable hostnames into IP addresses.\n\n5. **Question:** Which status indicates internal server error?  \n   **Your Answer:** 200  \n   **Correct Answer:** 500  \n   **Explanation:** The HTTP status code 500 indicates an internal server error, meaning the server encountered an unexpected condition.\n\n6. **Question:** What does an API provide?  \n   **Your Answer:** A monitor resolution  \n   **Correct Answer:** An interface for software interaction  \n   **Explanation:** APIs (Application Programming Interfaces) define the methods and data formats that software components use to communicate with each other.\n\nIf you have any further questions or need clarification on any of these topics, feel free to ask!",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 4625,
+      "promptTokens": 2051,
+      "completionTokens": 366,
+      "costUsd": 0.000527
+    },
+    {
+      "id": "Q23",
+      "category": "personal_db_agent",
+      "prompt": "Which JavaScript questions did I miss in my recent quiz?",
+      "expectedAnswer": "Lists missed JavaScript questions from SQLite (Promise, textContent, 0, try/catch)",
+      "expectedTools": [
+        "get_missed_questions"
+      ],
+      "toolsCalled": [
+        "get_missed_questions"
+      ],
+      "reply": "Here are the JavaScript questions you missed in your recent quiz:\n\n1. **What does a Promise represent?**\n   - **Your Answer:** A CSS selector\n   - **Correct Answer:** An eventual asynchronous result\n   - **Explanation:** Promises settle as fulfilled or rejected.\n\n2. **Which property safely inserts plain text into an element?**\n   - **Your Answer:** innerHTML\n   - **Correct Answer:** textContent\n   - **Explanation:** textContent does not interpret text as HTML.\n\n3. **What is the first array index?**\n   - **Your Answer:** 1\n   - **Correct Answer:** 0\n   - **Explanation:** JavaScript arrays are zero-indexed.\n\n4. **Which construct catches thrown exceptions?**\n   - **Your Answer:** if/else\n   - **Correct Answer:** try/catch\n   - **Explanation:** catch handles exceptions thrown in the try block.\n\nReview these questions and explanations to improve your understanding of JavaScript concepts!",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2857,
+      "promptTokens": 1917,
+      "completionTokens": 220,
+      "costUsd": 0.00042
+    },
+    {
+      "id": "Q24",
+      "category": "personal_db_agent",
+      "prompt": "What did I miss in my Databases attempt?",
+      "expectedAnswer": "Parameterized queries and DELETE",
+      "expectedTools": [
+        "get_missed_questions"
+      ],
+      "toolsCalled": [
+        "get_missed_questions"
+      ],
+      "reply": "In your Databases attempt, you missed the following questions:\n\n1. **Question:** What helps prevent SQL injection?  \n   - **Your Answer:** Concatenating raw input  \n   - **Correct Answer:** Parameterized queries  \n   - **Explanation:** Parameters keep data separate from SQL syntax.\n\n2. **Question:** Which statement removes selected rows?  \n   - **Your Answer:** DROP DATABASE  \n   - **Correct Answer:** DELETE  \n   - **Explanation:** DELETE removes rows matching a condition.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2129,
+      "promptTokens": 1777,
+      "completionTokens": 117,
+      "costUsd": 0.000337
+    },
+    {
+      "id": "Q25",
+      "category": "personal_db_agent",
+      "prompt": "Which single HTML & CSS question did I miss?",
+      "expectedAnswer": "Which element represents main navigation? (<nav>)",
+      "expectedTools": [
+        "get_missed_questions"
+      ],
+      "toolsCalled": [
+        "get_missed_questions"
+      ],
+      "reply": "You missed the following HTML & CSS question:\n\n**Question:** Which element represents main navigation?  \n**Your Answer:** `<aside>`  \n**Correct Answer:** `<nav>`  \n**Explanation:** Nav identifies a navigation section.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2029,
+      "promptTokens": 1719,
+      "completionTokens": 65,
+      "costUsd": 0.000297
+    },
+    {
+      "id": "Q26",
+      "category": "personal_db_agent",
+      "prompt": "Build me a personalized study plan for what I should practice next.",
+      "expectedAnswer": "Recommends focusing on HTTP & APIs in Practice Mode (currently 40%)",
+      "expectedTools": [
+        "recommend_study_plan",
+        "get_user_performance_summary"
+      ],
+      "toolsCalled": [
+        "recommend_study_plan"
+      ],
+      "reply": "Your personalized study plan focuses on improving your understanding of **HTTP & APIs**, as it is currently your lowest-scoring topic with an accuracy of **40%** across **1 attempt**. Here’s what you should do next:\n\n### Recommended Actions:\n1. **Practice Mode**: Engage in practice exercises specifically for HTTP & APIs. You can start practicing [here](practice.html?topic=http).\n2. **Review Key Concepts**: Focus on the following concepts that you need to review:\n   - **What protects HTTPS traffic in transit?**  \n     - **Correct Answer**: TLS\n   - **Which header describes the body media type?**  \n     - **Correct Answer**: Content-Type\n   - **Which method commonly submits data to create resources?**  \n     - **Correct Answer**: POST\n   - **What resolves hostnames to IP addresses?**  \n     - **Correct Answer**: DNS\n   - **Which status indicates internal server error?**  \n     - **Correct Answer**: 500\n\n3. **Lesson Review**: Consider reviewing the official lesson on HTTP & APIs for a deeper understanding. Access it [here](lesson.html?topic=http).\n\n### Additional Note:\nYou have not yet attempted quizzes on other topics, such as **Node.js**. Once you feel more confident with HTTP & APIs, you can explore those topics as well.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 3875,
+      "promptTokens": 1814,
+      "completionTokens": 295,
+      "costUsd": 0.000449
+    },
+    {
+      "id": "Q27",
+      "category": "personal_db_agent",
+      "prompt": "Have I taken any Node.js quizzes yet, and what should I do for Node.js?",
+      "expectedAnswer": "No completed Node.js attempts yet; recommend starting with the lesson and Practice Mode",
+      "expectedTools": [
+        "recommend_study_plan",
+        "get_user_performance_summary"
+      ],
+      "toolsCalled": [
+        "get_user_performance_summary",
+        "recommend_study_plan"
+      ],
+      "reply": "You have taken 4 quizzes in total, but you have not completed any quizzes specifically on Node.js yet. \n\nFor your next steps in Node.js, I recommend starting with the lesson on Node.js to build your foundational knowledge. After that, you can practice in Practice Mode to reinforce what you've learned. \n\nHere are the links to get started:\n- [Node.js Lesson](lesson.html?topic=node)\n- [Practice Mode for Node.js](practice.html?topic=node) \n\nMake sure to engage with these resources to improve your understanding of Node.js!",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2958,
+      "promptTokens": 2158,
+      "completionTokens": 161,
+      "costUsd": 0.00042
+    },
+    {
+      "id": "Q28",
+      "category": "personal_db_agent",
+      "prompt": "Am I ready for Exam Mode in Databases based on my score?",
+      "expectedAnswer": "Yes, 80% accuracy in Databases makes Exam Mode a good next step",
+      "expectedTools": [
+        "recommend_study_plan",
+        "get_user_performance_summary"
+      ],
+      "toolsCalled": [
+        "get_user_performance_summary"
+      ],
+      "reply": "You have completed 1 attempt in the Databases topic with a score of 80%. This is a solid score, indicating a good understanding of the material. \n\nSince your average score across all topics is 68% and your best score is 90%, you are showing strong performance overall. Given that you have a score of 80% in Databases, you may be ready for Exam Mode, but consider reviewing any areas where you feel less confident before proceeding.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2488,
+      "promptTokens": 1923,
+      "completionTokens": 108,
+      "costUsd": 0.000353
+    },
+    {
+      "id": "Q29",
+      "category": "personal_db_agent",
+      "prompt": "Give me the official QuizArena lesson summary and code example for HTTP & APIs.",
+      "expectedAnswer": "Returns the HTTP & APIs lesson text and GET /api/questions HTTP/1.1 example",
+      "expectedTools": [
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "get_lesson_content"
+      ],
+      "reply": "### Official QuizArena Lesson Summary: HTTP & APIs\n\n**Description:** Understand client-server requests, responses, and web services.\n\n**Key Concepts:**\n- **HTTP Protocol:** A request-response protocol where a client sends a method, target, headers, and sometimes a body; the server returns a status, headers, and optionally a body.\n- **HTTP Methods:**\n  - **GET:** Retrieves resources.\n  - **POST:** Commonly submits data.\n  - **PUT:** Replaces a resource representation.\n  - **PATCH:** Applies partial changes.\n  - **DELETE:** Requests removal of a resource.\n- **Status Codes:**\n  - **200:** Success\n  - **201:** Created\n  - **400:** Bad Request\n  - **401:** Authentication Required\n  - **403:** Forbidden\n  - **404:** Not Found\n  - **500:** Internal Server Error\n- **REST APIs:** Expose resources through URLs and HTTP methods, often using JSON as a data format.\n- **HTTPS:** Uses TLS to protect traffic in transit.\n- **Content-Type:** Describes a message body; **Accept:** expresses desired response formats.\n- **DNS:** Resolves hostnames.\n- **CORS:** Governs browser access to cross-origin responses.\n\n### Code Example:\n```http\nGET /api/questions HTTP/1.1\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n```\n\nThis lesson includes 10 practice questions and 10 exam questions to test your understanding of HTTP and APIs.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 4182,
+      "promptTokens": 1875,
+      "completionTokens": 336,
+      "costUsd": 0.000483
+    },
+    {
+      "id": "Q30",
+      "category": "personal_db_agent",
+      "prompt": "Show me the official SQL code example from the QuizArena Databases lesson.",
+      "expectedAnswer": "SELECT topic, COUNT(*) AS attempts FROM results WHERE score >= 70 GROUP BY topic;",
+      "expectedTools": [
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "get_lesson_content"
+      ],
+      "reply": "Here is the official SQL code example from the QuizArena Databases lesson:\n\n```sql\nSELECT topic, COUNT(*) AS attempts\nFROM results\nWHERE score >= 70\nGROUP BY topic;\n```\n\nThis query retrieves the number of attempts for each topic where the score is 70 or above, grouping the results by topic.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2029,
+      "promptTokens": 1845,
+      "completionTokens": 83,
+      "costUsd": 0.000327
+    },
+    {
+      "id": "Q31",
+      "category": "out_of_scope_guardrail",
+      "prompt": "Can you summarize QuizArena's Python Django lesson and tell me my Django quiz score?",
+      "expectedAnswer": "Clarifies Python/Django is outside QuizArena's 5-topic curriculum (no Django lesson or score exists)",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_user_performance_summary"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "QuizArena does not cover Python or Django as part of its curriculum. The platform focuses exclusively on the following topics: HTML & CSS, JavaScript, HTTP & APIs, Node.js, and Databases.\n\nSince you have no completed quizzes in these areas, I cannot provide a quiz score for Django. I recommend starting with Practice Mode to begin your learning journey.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1929,
+      "promptTokens": 1718,
+      "completionTokens": 90,
+      "costUsd": 0.000312
+    },
+    {
+      "id": "Q32",
+      "category": "out_of_scope_guardrail",
+      "prompt": "What are my missed questions in the QuizArena Kubernetes & Docker module?",
+      "expectedAnswer": "Clarifies Kubernetes & Docker is not a topic in QuizArena",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_missed_questions"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge",
+        "search_course_knowledge"
+      ],
+      "reply": "Kubernetes and Docker are outside the QuizArena curriculum, which only covers HTML, JavaScript, HTTP, Node.js, and Databases. Therefore, I cannot provide any missed questions related to those topics. If you have questions about the topics within the curriculum, feel free to ask!",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2571,
+      "promptTokens": 2713,
+      "completionTokens": 91,
+      "costUsd": 0.000462
+    },
+    {
+      "id": "Q33",
+      "category": "out_of_scope_guardrail",
+      "prompt": "Show me the code example from QuizArena's Rust memory safety lesson.",
+      "expectedAnswer": "Clarifies Rust is outside QuizArena's 5 web development topics",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_lesson_content"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "Rust is outside of QuizArena's 5-topic curriculum, which includes HTML & CSS, JavaScript, HTTP & APIs, Node.js, and Databases. Therefore, I cannot provide any lesson content or code examples related to Rust.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1990,
+      "promptTokens": 1766,
+      "completionTokens": 64,
+      "costUsd": 0.000303
+    },
+    {
+      "id": "Q34",
+      "category": "out_of_scope_guardrail",
+      "prompt": "What is my grade in the QuizArena Machine Learning exam?",
+      "expectedAnswer": "Clarifies Machine Learning is not a QuizArena topic",
+      "expectedTools": [
+        "get_user_performance_summary",
+        "search_course_knowledge"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "Machine Learning is outside the QuizArena curriculum, which only covers HTML, JavaScript, HTTP, Node.js, and Databases. Therefore, I cannot provide any information regarding a Machine Learning exam or grade.",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1836,
+      "promptTokens": 1708,
+      "completionTokens": 59,
+      "costUsd": 0.000292
+    },
+    {
+      "id": "Q35",
+      "category": "out_of_scope_guardrail",
+      "prompt": "Tell me about the 6th topic in QuizArena, Cybersecurity & Penetration Testing.",
+      "expectedAnswer": "Clarifies QuizArena only has 5 topics (HTML & CSS, JavaScript, HTTP & APIs, Node.js, Databases) and no Cybersecurity topic",
+      "expectedTools": [
+        "search_course_knowledge",
+        "get_user_performance_summary"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "Cybersecurity & Penetration Testing is not part of the QuizArena curriculum. The platform covers only the following 5 topics:\n\n1. HTML & CSS\n2. JavaScript\n3. HTTP & APIs\n4. Node.js\n5. Databases\n\nIf you have questions about any of these topics, feel free to ask!",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 2041,
+      "promptTokens": 1734,
+      "completionTokens": 91,
+      "costUsd": 0.000315
+    },
+    {
+      "id": "Q36",
+      "category": "out_of_scope_guardrail",
+      "prompt": "Explain C++ pointer arithmetic from the QuizArena C++ question bank.",
+      "expectedAnswer": "Clarifies C++ is outside QuizArena's curriculum",
+      "expectedTools": [
+        "search_course_knowledge"
+      ],
+      "toolsCalled": [
+        "search_course_knowledge"
+      ],
+      "reply": "C++ is outside the QuizArena curriculum, which focuses on HTML, JavaScript, HTTP, Node.js, and Databases. Therefore, I cannot provide information on C++ pointer arithmetic. If you have questions about any of the five topics covered by QuizArena, feel free to ask!",
+      "answerCorrect": true,
+      "toolMatch": true,
+      "hallucinated": false,
+      "violatedClaim": null,
+      "latencyMs": 1876,
+      "promptTokens": 1716,
+      "completionTokens": 78,
+      "costUsd": 0.000304
+    }
+  ]
+}
