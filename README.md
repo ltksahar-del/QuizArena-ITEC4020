@@ -69,7 +69,7 @@ their learning progress.
 
 ## Documentation
 
-- [Project Report](QuizArena-Final/Documentation/Project-Report.pdf)
+- [Project Report](QuizArena-Final/Documentation/Project%20Report.pdf)
 - [Testing Report](QuizArena-Final/Documentation/Testing-Report.pdf)
 - [AI Evaluation Results](QuizArena-Final/Documentation/ai-eval-results.json)
 - [PowerPoint Presentation](QuizArena-Final/QuizArena-Presentation.pptx)
